@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Физика - Формулы для 7 класса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #fff5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(255,107,107,0.2);
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #4a90e2;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background: #357ae8;
+            transform: scale(1.05);
+        }
+        
+        .title {
+            text-align: center;
+            color: #ff6b6b;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        .subject-intro {
+            background: #ffeaea;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ff6b6b;
+        }
+        
+        .formula-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #eee;
+        }
+        
+        .section-title {
+            color: #ff6b6b;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .formula-block {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ff6b6b;
+        }
+        
+        .formula-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .explanation {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border: 1px solid #eee;
+        }
+        
+        .example {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .example strong {
+            color: #2c3e50;
+        }
+        
+        .tip {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px solid #ffd166;
+        }
+        
+        .tip h3 {
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+        
+        .emoji {
+            font-size: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-button">← Назад на главную</a>
+        
+        <h1 class="title"><span class="emoji">⚛️</span> Физика для 7 класса</h1>
+        
+        <div class="subject-intro">
+            <p><strong>Физика</strong> - это наука о природе. Мы изучаем, как всё движется, почему предметы падают, как работает тепло и свет. Не пугайся формул - они просто помогают понять мир вокруг нас!</p>
+        </div>
+        
+        {% for category, formula_list in formulas.items() %}
+        <div class="formula-section">
+            <h2 class="section-title">📌 {{ category }}</h2>
+            
+            {% for formula in formula_list %}
+            <div class="formula-block">
+                <div class="formula-text">{{ formula.split(' - ')[0] if ' - ' in formula else formula }}</div>
+                
+                {% if 'Пример:' in formula %}
+                <div class="example">
+                    <strong>Пример из жизни:</strong><br>
+                    {{ formula.split('Пример: ')[1] if 'Пример: ' in formula else formula }}
+                </div>
+                {% elif ' - ' in formula %}
+                <div class="explanation">
+                    <strong>Что это значит:</strong><br>
+                    {{ formula.split(' - ')[1] }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        
+        <div class="tip">
+            <h3><span class="emoji">💡</span> Полезные советы по физике</h3>
+            <p>1. Всегда подписывайте единицы измерения (м/с, кг, Н и т.д.)</p>
+            <p>2. Рисуйте картинки к задачам - так понятнее</p>
+            <p>3. Проверяйте ответ на "здравый смысл"</p>
+            <p>4. Не бойтесь переводить единицы (1 км = 1000 м, 1 час = 3600 сек)</p>
+            <p style="margin-top: 15px; color: #ff6b6b; font-weight: bold;">
+                🎯 Запомни: Физика - это не сложно, это интересно! Каждая формула - это ключ к пониманию мира.
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Алгебра - Формулы для 7 класса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #fffdf0;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(255,209,102,0.2);
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #ffd166;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background: #ffc145;
+            transform: scale(1.05);
+        }
+        
+        .title {
+            text-align: center;
+            color: #e6b800;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        .subject-intro {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #ffd166;
+        }
+        
+        .formula-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #eee;
+        }
+        
+        .section-title {
+            color: #e6b800;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .formula-block {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #ffd166;
+        }
+        
+        .formula-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .explanation {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+        
+        .example {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .example strong {
+            color: #2c3e50;
+        }
+        
+        .step-by-step {
+            background: #f0f8ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px solid #4a90e2;
+        }
+        
+        .step-by-step h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .step:before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #4a90e2;
+            font-weight: bold;
+        }
+        
+        .emoji {
+            font-size: 24px;
+        }
+        
+        .secret-tip {
+            background: linear-gradient(to right, #ffecd2, #fcb69f);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            text-align: center;
+            border: 3px dashed #ff6b6b;
+        }
+        
+        .secret-tip h3 {
+            color: #d35400;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-button">← Назад на главную</a>
+        
+        <h1 class="title"><span class="emoji">🧮</span> Алгебра для 7 класса</h1>
+        
+        <div class="subject-intro">
+            <p><strong>Алгебра</strong> - это как детективное расследование! Мы ищем неизвестное число (x), разгадываем загадки уравнений и вычисляем проценты. Это полезно в жизни: считать скидки, делить пиццу, планировать бюджет!</p>
+        </div>
+        
+        {% for category, formula_list in formulas.items() %}
+        <div class="formula-section">
+            <h2 class="section-title">🔍 {{ category }}</h2>
+            
+            {% for formula in formula_list %}
+            <div class="formula-block">
+                <div class="formula-text">{{ formula.split(' - ')[0] if ' - ' in formula else formula }}</div>
+                
+                {% if 'Пример:' in formula %}
+                <div class="example">
+                    <strong>Пошаговое решение:</strong><br>
+                    {{ formula.split('Пример: ')[1] if 'Пример: ' in formula else formula }}
+                </div>
+                {% elif ' → ' in formula %}
+                <div class="explanation">
+                    <strong>Как решать:</strong> {{ formula.split(' → ')[0] }}<br>
+                    <strong>Ответ:</strong> {{ formula.split(' → ')[1] }}
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        
+        <div class="step-by-step">
+            <h3><span class="emoji">📝</span> Как решать уравнения: пошаговая инструкция</h3>
+            <div class="step">Найди, что нужно найти (обычно это x)</div>
+            <div class="step">Посмотри, какие действия сделаны с x (прибавили, вычли, умножили)</div>
+            <div class="step">Сделай обратное действие (если прибавили 5 → отними 5)</div>
+            <div class="step">Сделай то же самое с другой стороной уравнения</div>
+            <div class="step">Получи ответ и проверь его</div>
+            <p style="margin-top: 15px; color: #e6b800; font-weight: bold;">
+                ✅ Пример проверки: если x = 7, подставь в исходное уравнение: 7 + 5 = 12 ✓
+            </p>
+        </div>
+        
+        <div class="secret-tip">
+            <h3><span class="emoji">🎯</span> Секрет алгебры отличника!</h3>
+            <p style="font-size: 18px; margin-bottom: 10px;">
+                <strong>ВСЕ формулы — это просто правила игры с числами!</strong>
+            </p>
+            <p>
+                Не зубри формулы — понимай их!<br>
+                (a + b)² — это значит "взять сумму и умножить её саму на себя"<br>
+                Проценты — это просто "сотая часть"<br>
+                Уравнения — это "весы": что сделал с одной стороной, сделай и с другой!
+            </p>
+        </div>
+    </div>
+</body>
+</html>

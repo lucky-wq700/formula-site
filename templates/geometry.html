@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Геометрия - Формулы для 7 класса</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #f0fffa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(78,205,196,0.2);
+        }
+        
+        .back-button {
+            display: inline-block;
+            background: #4ecdc4;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .back-button:hover {
+            background: #3db4ac;
+            transform: scale(1.05);
+        }
+        
+        .title {
+            text-align: center;
+            color: #4ecdc4;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        
+        .subject-intro {
+            background: #e8f8f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4ecdc4;
+        }
+        
+        .formula-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 2px dashed #eee;
+        }
+        
+        .section-title {
+            color: #4ecdc4;
+            font-size: 24px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .formula-block {
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4ecdc4;
+        }
+        
+        .formula-text {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .explanation {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+        
+        .example {
+            background: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 4px solid #4a90e2;
+        }
+        
+        .example strong {
+            color: #2c3e50;
+        }
+        
+        .visual-guide {
+            background: #fff9e6;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 2px solid #ffd166;
+        }
+        
+        .visual-guide h3 {
+            color: #e67e22;
+            margin-bottom: 15px;
+        }
+        
+        .shape {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            margin: 10px;
+            border: 2px solid #4ecdc4;
+            text-align: center;
+            line-height: 100px;
+            font-weight: bold;
+            color: #4ecdc4;
+        }
+        
+        .rectangle { width: 150px; }
+        .triangle { 
+            width: 0;
+            height: 0;
+            border-left: 50px solid transparent;
+            border-right: 50px solid transparent;
+            border-bottom: 100px solid #4ecdc4;
+            line-height: 50px;
+        }
+        
+        .emoji {
+            font-size: 24px;
+        }
+        
+        .symbols {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .symbols strong {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-button">← Назад на главную</a>
+        
+        <h1 class="title"><span class="emoji">📐</span> Геометрия для 7 класса</h1>
+        
+        <div class="subject-intro">
+            <p><strong>Геометрия</strong> - это наука о формах и размерах. Всё вокруг нас имеет форму: комната - прямоугольник, мяч - шар, пирамида в Египте - треугольник. Геометрия помогает измерять мир!</p>
+        </div>
+        
+        {% for category, formula_list in formulas.items() %}
+        <div class="formula-section">
+            <h2 class="section-title">📌 {{ category }}</h2>
+            
+            {% for formula in formula_list %}
+            <div class="formula-block">
+                <div class="formula-text">{{ formula.split(' - ')[0] if ' - ' in formula else formula }}</div>
+                
+                {% if 'Пример:' in formula %}
+                <div class="example">
+                    <strong>Пример:</strong><br>
+                    {{ formula.split('Пример: ')[1] if 'Пример: ' in formula else formula }}
+                </div>
+                {% elif ' - ' in formula %}
+                <div class="explanation">
+                    {{ formula.split(' - ')[1] }}
+                </div>
+                {% endif %}
+                
+                {% if 'a - основание' in formula %}
+                <div class="symbols">
+                    <strong>Что означают буквы:</strong><br>
+                    a = основание (нижняя сторона)<br>
+                    h = высота (расстояние до верхушки)
+                </div>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+        
+        <div class="visual-guide">
+            <h3><span class="emoji">👁️</span> Визуальный помощник</h3>
+            <p>Представь себе фигуры:</p>
+            <div style="text-align: center; margin: 20px 0;">
+                <div class="shape rectangle">a × b</div>
+                <div class="shape">a²</div>
+                <div class="triangle">½ah</div>
+            </div>
+            <p style="margin-top: 15px;">
+                <strong>Совет:</strong> Всегда рисуй фигуру, когда решаешь задачу по геометрии. 
+                Подписывай на рисунке известные размеры. Так будет намного проще!
+            </p>
+            <p style="color: #4ecdc4; font-weight: bold; margin-top: 10px;">
+                📏 Помни: Периметр - это граница, Площадь - это внутренность, Объём - это вместимость!
+            </p>
+        </div>
+    </div>
+</body>
+</html>
